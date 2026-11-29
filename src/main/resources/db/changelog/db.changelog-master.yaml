@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-enable-btree-gist
+      author: staffi125
+      changes:
+        - sql:
+            sql: CREATE EXTENSION IF NOT EXISTS btree_gist

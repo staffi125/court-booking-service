@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: court-booking-db
+    environment:
+      POSTGRES_DB: court_booking
+      POSTGRES_USER: staffi
+      POSTGRES_PASSWORD: 12345678
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  mailhog:
+    image: mailhog/mailhog
+    container_name: court-booking-mail
+    ports:
+      - "1025:1025"   # SMTP, куди застосунок шле листи
+      - "8025:8025"   # веб-інтерфейс для перегляду листів
+
+volumes:
+  pgdata:
