@@ -1,0 +1,64 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-courts
+      author: staffi125
+      changes:
+        - createTable:
+            tableName: courts
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(500)
+              - column:
+                  name: sport_type
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: indoor
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price_per_hour
+                  type: numeric(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: open_time
+                  type: time
+                  constraints:
+                    nullable: false
+              - column:
+                  name: close_time
+                  type: time
+                  constraints:
+                    nullable: false
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+        - sql:
+            sql: ALTER TABLE courts ADD CONSTRAINT chk_courts_price CHECK (price_per_hour >= 0)
+        - sql:
+            sql: ALTER TABLE courts ADD CONSTRAINT chk_courts_hours CHECK (close_time > open_time)

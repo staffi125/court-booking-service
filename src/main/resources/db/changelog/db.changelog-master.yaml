@@ -5,3 +5,5 @@ databaseChangeLog:
       changes:
         - sql:
             sql: CREATE EXTENSION IF NOT EXISTS btree_gist
+  - include:
+      file: db/changelog/changes/002-create-courts.yaml
