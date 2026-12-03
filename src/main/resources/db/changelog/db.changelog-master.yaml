@@ -7,3 +7,7 @@ databaseChangeLog:
             sql: CREATE EXTENSION IF NOT EXISTS btree_gist
   - include:
       file: db/changelog/changes/002-create-courts.yaml
+  - include:
+      file: db/changelog/changes/003-create-users.yaml
+  - include:
+      file: db/changelog/changes/004-create-bookings.yaml

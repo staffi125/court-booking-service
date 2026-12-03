@@ -1,0 +1,56 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-bookings
+      author: staffi125
+      changes:
+        - createTable:
+            tableName: bookings
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: court_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_bookings_court
+                    references: courts(id)
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_bookings_user
+                    references: users(id)
+              - column:
+                  name: start_time
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: end_time
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+        - sql:
+            sql: ALTER TABLE bookings ADD CONSTRAINT chk_bookings_time CHECK (end_time > start_time)
+        - sql:
+            sql: >
+              ALTER TABLE bookings ADD CONSTRAINT excl_bookings_no_overlap
+              EXCLUDE USING gist (court_id WITH =, tstzrange(start_time, end_time) WITH &&)
+              WHERE (status = 'CONFIRMED')
